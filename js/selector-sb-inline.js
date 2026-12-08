@@ -225,9 +225,10 @@
         sbLoad(false);
         // Poll cada 15s para actualizar sin sobreescribir
         setInterval(function() {
+            if (document.hidden) return;
             var open = window.modalOpen ||
                 document.querySelector('.modal[style*="block"],.modal.active,.modal.show,#photoModal[style*="flex"],#photoModal[style*="block"]');
             if (!open) sbLoad(true);
-        }, 15000);
+        }, 120000); // Disk IO: antes 15 s
     });
 })();
